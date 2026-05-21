@@ -1,0 +1,244 @@
+/* ==========================================================================
+   src/App.css - Painel de Livros Modernizado
+   ========================================================================== */
+
+/* Variáveis de Cores Temáticas baseadas em Dark Mode profissional */
+:root {
+  --bg-app: #121214;
+  --bg-card: #1a1a1e;
+  --bg-field: #26262b;
+  --border-color: #29292e;
+  --text-primary: #ffffff;
+  --text-secondary: #a4a4b5;
+  --primary-accent: #6366f1; /* Roxo Indigo moderno */
+  --primary-hover: #4f46e5;
+  --danger-accent: #ef4444;
+  --danger-hover: #dc2626;
+  --edit-accent: #10b981;
+  --edit-hover: #059669;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Container Geral da Aplicação */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* Cabeçalho do Painel */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Layout Responsivo: 1 Coluna no Mobile, 2 Colunas em telas grandes */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (min-width: 968px) {
+  .main-content {
+    grid-template-columns: 400px 1fr; /* Form fixado na esquerda, Lista expande à direita */
+    align-items: start;
+  }
+}
+
+/* Estilização dos Blocos (Cards) */
+.form-section, .list-section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+/* Títulos Internos */
+.form-section h2, .list-section h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--primary-accent);
+}
+
+/* Formulário de Cadastro e Edição */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Inputs, Selects e Alinhamentos */
+input, select {
+  width: 100%;
+  background-color: var(--bg-field);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Botões do Sistema */
+button {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Cores de Ação dos Botões */
+.form-section button[type="submit"], 
+.form-section .btn-primary {
+  background-color: var(--primary-accent);
+  color: #ffffff;
+}
+
+.form-section button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Botão de Cancelar Edição */
+.form-section button[type="button"] {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  margin-top: -0.5rem;
+}
+
+.form-section button[type="button"]:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+/* Seção de Filtros (Organização Horizontal) */
+.list-section > div:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.list-section > div:first-of-type input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.list-section > div:first-of-type button {
+  width: auto;
+}
+
+/* Tabela e Elementos de Listagem */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+th, td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Botões de Ação da Tabela (Editar / Excluir) */
+.list-section table button {
+  width: auto;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+/* Botão Editar */
+.list-section table button:first-of-type {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--edit-accent);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.list-section table button:first-of-type:hover {
+  background-color: var(--edit-accent);
+  color: white;
+}
+
+/* Botão Remover */
+.list-section table button:last-of-type {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-accent);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.list-section table button:last-of-type:hover {
+  background-color: var(--danger-accent);
+  color: white;
+}
+
+/* Estados de Carregamento e Mensagens */
+.network-error, .error-message {
+  color: var(--danger-accent);
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 1rem;
+  border-radius: var(--radius);
+  text-align: center;
+  margin-top: 1rem;
+}
