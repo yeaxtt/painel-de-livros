@@ -1,16 +1,57 @@
-# React + Vite
+Markdown
+# 📚 Painel de Gerenciamento de Livros
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trabalho prático desenvolvido para a disciplina de Análise e Desenvolvimento de Sistemas. O projeto consiste em uma aplicação Full Stack que integra uma API REST a uma interface reativa para o gerenciamento de uma biblioteca de livros.
 
-Currently, two official plugins are available:
+## ✅ Funcionalidades Implementadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Backend (API REST)
+- **Listagem Completa:** Endpoint para retornar todos os livros cadastrados.
+- **Busca Filtrada:** Filtro por gênero através de parâmetros de busca (`query params`).
+- **CRUD Completo:** Endpoints estruturados para Criação, Leitura, Atualização Integral (PUT), Atualização Parcial (PATCH) e Remoção (DELETE) de registros.
+- **Tratamento de Status HTTP:** Respostas validadas com retornos apropriados (`201 Created`, `400 Bad Request`, `404 Not Found`).
 
-## React Compiler
+### Frontend (React + Vite)
+- **Componentização:** Interface dividida em componentes reutilizáveis (`LivroList`, `LivroCard`, `LivroForm`, `LivroFilter`).
+- **Consumo de API:** Integração assíncrona com o backend utilizando a biblioteca Axios.
+- **Persistência de Estado:** Uso de `localStorage` para reter e recuperar o último filtro aplicado pelo usuário mesmo após recarregar a página.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🔧 Tecnologias Utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Ambiente de Execução:** Node.js
+- **Backend:** Express.js, CORS
+- **Frontend:** React (Vite), Axios, HTML5, CSS3
+
+---
+
+## 🚀 Como Executar o Projeto
+
+Certifique-se de ter as dependências instaladas (`npm install`). Para inicializar o Frontend e o Backend simultaneamente através do utilitário `concurrently`, execute o comando abaixo na raiz do projeto:
+
+```bash
+npm run dev-full
+Após a inicialização:
+
+O Frontend estará acessível em: http://localhost:5174 (ou http://localhost:5173)
+
+O Backend estará rodando em: http://localhost:3001
+
+📂 Estrutura de Arquivos
+Plaintext
+exercicios_react/
+├── server.js                 # API Express (Backend)
+├── package.json              # Configurações e dependências do projeto
+├── src/
+│   ├── App.jsx               # Componente principal e estado central
+│   ├── App.css               # Estilização do painel
+│   ├── main.jsx
+│   ├── services/
+│   │   └── api.js            # Cliente de integração Axios
+│   └── componentes/
+│       ├── LivroList.jsx     # Renderização da listagem
+│       ├── LivroCard.jsx     # Card individual do livro
+│       ├── LivroForm.jsx     # Formulário de cadastro/edição
+│       └── LivroFilter.jsx   # Campo de filtragem por gênero
+└── index.html
